@@ -2,49 +2,18 @@ name: Publish
 
 # `npm run release:patch` (or minor/major) bumps the version, tags it and pushes. The tag starts this.
 # The release is staged on npm and goes live when a maintainer approves it with 2FA on npmjs.com.
+# npm's trusted publisher for the package names this file: publish.yml.
+
 on:
   push:
     tags: ['v*.*.*']
 
 permissions:
-  contents: write # create the GitHub Release
-  id-token: write # OIDC for npm trusted publishing
+  contents: read
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          registry-url: https://registry.npmjs.org
-          cache: npm
-
-      # Staged publishing needs npm >= 11.15.0; Node 22 ships npm 10
-      - run: npm install -g npm@11
-      - run: npm ci
-
-      - name: Check the tag matches package.json
-        run: |
-          PKG="v$(node -p "require('./package.json').version")"
-          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match package.json version ($PKG)"
-            exit 1
-          fi
-
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm run check:package
-
-      # No NPM_TOKEN: npm authenticates with the trusted publisher set up on npmjs.com, which only
-      # allows staging. Provenance is added because the package and repo are public.
-      - run: npm stage publish
-
-      # Created when the release is staged, before it's approved on npm
-      - name: Create the GitHub Release
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
-        env:
-          GH_TOKEN: ${{ github.token }}
+    uses: cmcnulty/workflows/.github/workflows/npm-publish.yml@v1
+    permissions:
+      contents: write
+      id-token: write
