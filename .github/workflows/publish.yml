@@ -1,6 +1,7 @@
 name: Publish
 
 # `npm run release:patch` (or minor/major) bumps the version, tags it and pushes. The tag starts this.
+# The release is staged on npm and goes live when a maintainer approves it with 2FA on npmjs.com.
 on:
   push:
     tags: ['v*.*.*']
@@ -20,7 +21,7 @@ jobs:
           registry-url: https://registry.npmjs.org
           cache: npm
 
-      # Trusted publishing needs npm >= 11.5.1; Node 22 ships npm 10
+      # Staged publishing needs npm >= 11.15.0; Node 22 ships npm 10
       - run: npm install -g npm@11
       - run: npm ci
 
@@ -38,10 +39,11 @@ jobs:
       - run: npm run build
       - run: npm run check:package
 
-      # No NPM_TOKEN: npm authenticates with the trusted publisher set up on npmjs.com,
-      # and adds a provenance statement because the package and repo are public
-      - run: npm publish
+      # No NPM_TOKEN: npm authenticates with the trusted publisher set up on npmjs.com, which only
+      # allows staging. Provenance is added because the package and repo are public.
+      - run: npm stage publish
 
+      # Created when the release is staged, before it's approved on npm
       - name: Create the GitHub Release
         run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
         env:

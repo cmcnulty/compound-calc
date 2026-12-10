@@ -79,5 +79,6 @@ npm run release:patch  # or release:minor, release:major
 ```
 
 This checks lint, types and tests, bumps the version, and pushes the commit and tag. The tag starts the
-[publish workflow](.github/workflows/publish.yml), which publishes to npm with provenance and creates the GitHub
-Release. Don't run `npm publish` yourself.
+[publish workflow](.github/workflows/publish.yml), which stages the release on npm with provenance and creates the
+GitHub Release. To put it live, approve it with 2FA in the package's Staged Packages tab on npmjs.com (or
+`npm stage approve <id>`). Don't run `npm publish` yourself.
