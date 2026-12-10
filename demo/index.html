@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>compound-calc: compound interest with growing contributions</title>
+        <meta
+            name="description"
+            content="A compound interest calculator for JavaScript and TypeScript that handles contributions that change over time."
+        />
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>compound-calc</h1>
+            <p class="lede">
+                Compound interest for JavaScript and TypeScript, with contributions that can change every period: a flat
+                amount, a list, or a function.
+            </p>
+            <pre class="install"><code>npm install compound-calc</code></pre>
+        </header>
+
+        <main>
+            <form id="inputs" aria-label="Calculator inputs">
+                <label>Starting balance <input name="initial" type="number" min="0" step="100" value="10000" /></label>
+                <label>Contribution <input name="amount" type="number" min="0" step="10" value="200" /></label>
+                <label
+                    >Contribution frequency
+                    <select name="contributionPeriod">
+                        <option value="12" selected>Monthly</option>
+                        <option value="4">Quarterly</option>
+                        <option value="1">Yearly</option>
+                    </select>
+                </label>
+                <label
+                    >Raise contributions each year by (%)
+                    <input name="growth" type="number" min="0" max="50" step="0.5" value="3"
+                /></label>
+                <label
+                    >Interest rate (% a year) <input name="rate" type="number" min="0" max="50" step="0.1" value="6"
+                /></label>
+                <label
+                    >Compounding
+                    <select name="accrualPeriod">
+                        <option value="12" selected>Monthly</option>
+                        <option value="4">Quarterly</option>
+                        <option value="1">Yearly</option>
+                    </select>
+                </label>
+                <label>Years <input name="years" type="number" min="1" max="80" step="1" value="30" /></label>
+                <label class="check"
+                    ><input name="before" type="checkbox" /> Contributions earn interest in the period they're
+                    made</label
+                >
+            </form>
+
+            <section class="results" aria-live="polite">
+                <div class="stats">
+                    <div><span class="label">Final balance</span><span id="total" class="value"></span></div>
+                    <div><span class="label">You put in</span><span id="contributed" class="value"></span></div>
+                    <div><span class="label">Interest earned</span><span id="interest" class="value"></span></div>
+                </div>
+                <div class="chart"><canvas id="chart" role="img" aria-label="Balance by year"></canvas></div>
+                <h2>The code for these numbers</h2>
+                <pre><code id="code"></code></pre>
+                <details>
+                    <summary>Balance by year</summary>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Year</th>
+                                <th scope="col">Put in that year</th>
+                                <th scope="col">Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table"></tbody>
+                    </table>
+                </details>
+            </section>
+        </main>
+
+        <footer>
+            <span id="version"></span> · <a href="https://github.com/cmcnulty/compound-calc">GitHub</a> ·
+            <a href="https://www.npmjs.com/package/compound-calc">npm</a> ·
+            <a href="./coverage/">Test coverage</a>
+        </footer>
+        <script type="module" src="./main.ts"></script>
+    </body>
+</html>
