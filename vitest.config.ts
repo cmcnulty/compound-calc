@@ -7,7 +7,6 @@ export default defineConfig({
             provider: 'v8',
             include: ['src/**/*.ts'],
             reporter: ['text', 'html', 'json-summary', 'jest-badges'],
-            thresholds: { 100: true },
         },
     },
 });

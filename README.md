@@ -66,7 +66,7 @@ Amounts are rounded to the cent.
 
 ```bash
 npm test               # run the tests
-npm run test:coverage  # with coverage, which must stay at 100%
+npm run test:coverage  # with coverage
 npm run lint           # ESLint and Prettier
 npm run typecheck      # type-check the library, tests and demo
 npm run demo:dev       # run the demo locally
