@@ -48,7 +48,7 @@
     "demo:dev": "vite demo",
     "demo:build": "vite build demo",
     "prepare": "husky",
-    "preversion": "npm run lint && npm run typecheck && npm test",
+    "preversion": "sh .github/scripts/check-release.sh && npm run lint && npm run typecheck && npm test",
     "postversion": "git push --follow-tags",
     "release:patch": "npm version patch",
     "release:minor": "npm version minor",
